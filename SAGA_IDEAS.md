@@ -149,3 +149,16 @@ Default branch `main` at [`2596a6a61cfd`](https://github.com/hrabanazviking/Camp
 2. In schema.json acoustic_environment, let records optionally label measurement duration and sampling conditions separately from qualitative quietness ratings; test a qualitative-only fixture and a measured fixture with units.
 3. In schema.json nearest_supply_towns, distinguish road distance from straight-line distance through an optional method field; check two synthetic records with the same numeric distance but different methods.
 4. In schema.json and validate_dataset.py, introduce an explicit compatibility fixture covering score field additions so code and schema changes receive the same result; test an added required score with and without corresponding data.
+
+## 2026-12-28
+
+Default branch `main` at [`8d4be52cb68c`](https://github.com/hrabanazviking/Camping_Nomad_Life/tree/8d4be52cb68c3172167e9ac4f461eb57838c5a83); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Dataset and validator: schema.json, validate_dataset.py.
+
+1. In schema.json rules_and_regulations.stay_limit, retain original prose while adding optional scoped numeric duration and period unit fields; test a known 14-day example and an unresolved prose-only limit without inventing a numeric value.
+2. In schema.json dangers_and_hazards, make an explicitly inspected empty hazard list distinguishable from unknown evidence using an optional observation-status field rather than inferring safety from []; verify both synthetic records.
+3. In schema.json coordinates, attach an explicit datum identifier for new records while representing older records as unspecified; test a synthetic decimal-coordinate record with known datum and an older unspecified record.
+4. In validate_dataset.py main, allow a separate dataset inventory report of intentionally excluded non-state input files instead of treating every globbed JSON as a state; check a state plus a synthetic manifest in an import fixture.
+
+Limitations: Static source review only; no tests run or repository changes.
