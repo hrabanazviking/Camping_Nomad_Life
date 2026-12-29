@@ -162,3 +162,14 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Dataset and v
 4. In validate_dataset.py main, allow a separate dataset inventory report of intentionally excluded non-state input files instead of treating every globbed JSON as a state; check a state plus a synthetic manifest in an import fixture.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+## 2026-12-29
+
+Default branch `main` at [`9ed57b7c9254`](https://github.com/hrabanazviking/Camping_Nomad_Life/tree/9ed57b7c925485322c99509f8360a56b5f4cbe53); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Dataset and code: validate_dataset.py main and schema.json, static..
+
+1. In validate_dataset.py main, add a strict duplicate-key JSON loader for dataset files so conflicting repeated metadata keys are reported rather than silently taking the last value; check synthetically duplicated and distinct keys.
+2. In validate_dataset.py main, separate decoding errors from JSON syntax errors with byte-safe messages including file and location; fixture invalid UTF-8 versus truncated JSON.
+
+Limitations: Static source review only; no tests run or repository changes.
