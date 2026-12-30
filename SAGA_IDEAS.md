@@ -173,3 +173,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Dataset and c
 2. In validate_dataset.py main, separate decoding errors from JSON syntax errors with byte-safe messages including file and location; fixture invalid UTF-8 versus truncated JSON.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+
+## 2026-12-30
+
+Default branch `main` at [`6ae70d6fa4a5`](https://github.com/hrabanazviking/Camping_Nomad_Life/tree/6ae70d6fa4a5ae5b1d353b1ecd1a4c918357d1ac); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code/data: validate_dataset.py, schema.json; cumulative ledger; second sample: states/alabama.json, README.md, schema.json
+
+1. **validate_dataset.py main** — Reject nonstandard JSON numeric constants through parse_constant before field validation
+   - Payoff: Prevents NaN and infinity entering otherwise numeric records
+   - Check: Test fixture with NaN and valid finite score/coordinate.
+2. **schema.json nearest_supply_towns** — Support a separately named town jurisdiction alongside town_name
+   - Payoff: Disambiguates same-named destinations without rewriting display names
+   - Check: Validate two fixture towns sharing name but differing state.
+3. **schema.json nearby_hiking_trails** — Add optional route-length interpretation (one-way, round-trip or loop)
+   - Payoff: Prevents planning from treating unlike distances equivalently
+   - Check: Compare same length with different route classifications.
+4. **schema.json acoustic_environment** — Support observation time-of-day category in addition to measurement duration
+   - Payoff: Makes daytime noise observations distinct from nighttime conditions
+   - Check: Fixture two observations at different times with same rating.
+5. **schema.json management_agency** — Allow separate contact-purpose metadata for permit inquiries versus general information
+   - Payoff: Makes contact data more interpretable without duplicating agency identities
+   - Check: Fixture two purpose labels sharing same number.
+6. **states/alabama.json nomad_connectivity_rating** — Add optional carrier-specific observation conditions (ridge, valley, clearing) as structured companion fields
+   - Payoff: Preserves local variation when consumers summarize carrier reliability
+   - Check: Fixture two observations on same carrier at distinct micro-locations.
+7. **states/alabama.json access_and_road_conditions** — Attach an optional vehicle recommendation conditionality field for weather and road segment
+   - Payoff: Avoids plain-text recommendations being misinterpreted as weather-independent
+   - Check: Check dry main corridor versus wet spur fixtures.
+8. **README.md Scoring Metrics** — Turn distance-to-service endpoint examples into explicit interval boundaries for the intermediate scores
+   - Payoff: Allows consistent ratings across data contributors
+   - Check: Review synthetic distances at every adjacent interval boundary.
+9. **schema.json flora_and_fauna** — Add optional scientific-name and common-name structured pair while accepting existing string entries in migration
+   - Payoff: Improves matching across naming variants without discarding display text
+   - Check: Fixture one legacy string and one typed pair.
+10. **README.md Data Validation** — Separate schema-validation scope from factual verification of campsite conditions in authoring instructions
+   - Payoff: Prevents automated checks from being interpreted as on-site verification
+   - Check: Compare valid JSON with deliberately unknown source age.
+
+Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
+
