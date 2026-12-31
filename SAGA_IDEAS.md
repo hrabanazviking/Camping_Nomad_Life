@@ -214,3 +214,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code/data: va
 
 Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`1f9130eb9370`](https://github.com/hrabanazviking/Camping_Nomad_Life/tree/1f9130eb937051d21283ea3a25828868b69a4d3e); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **validate_dataset.py main** — Sort validation errors by stable field/index key independent of JSON field insertion order
+   - Payoff: Predictable diffable reports
+   - Check: Reorder score properties and compare issue order.
+2. **validate_dataset.py main** — Separate file-opening permission errors from filesystem absence in diagnostics
+   - Payoff: Helps maintainers distinguish access and path problems
+   - Check: Mock permission and not-found exceptions.
+3. **validate_dataset.py main** — Provide an explicit return status helper consumed by CLI rather than only sys.exit
+   - Payoff: Allows reuse by other validation tools
+   - Check: Call helper with mock empty and successful inventory.
+
+Coverage note: 3 qualifying public proposals; bounded sample, no code changes or tests executed.
