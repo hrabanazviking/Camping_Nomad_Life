@@ -233,3 +233,34 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Call helper with mock empty and successful inventory.
 
 Coverage note: 3 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`fb70f11439e0`](https://github.com/hrabanazviking/Camping_Nomad_Life/tree/fb70f11439e0dac2c62ca4a2f20eff559e289dbf); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **validate_dataset.py validate_site** — Required-score completeness: Validate expected scores against schema rather than only checking supplied entries
+   - Payoff: Catches omitted individual criteria
+   - Check: Synthetic item with one expected rating absent..
+2. **validate_dataset.py validate_site** — Unexpected score key handling: Report misspelled score keys as a separate category
+   - Payoff: Makes typo detection easy without classifying it as a numeric error
+   - Check: Fixture valid key plus a typo..
+3. **validate_dataset.py validate_site** — Nested road object shape: Guard access_and_road_conditions itself before inspecting scores
+   - Payoff: Preserves entry-level diagnostic when upstream nested object is malformed
+   - Check: Fixture null, list and ordinary road mapping..
+4. **schema.json** — Review context metadata: Add optional source category and coverage count to public review summary
+   - Payoff: Distinguishes one review from aggregated evidence
+   - Check: Fixture single and multiple source summaries..
+5. **schema.json** — Hazard seasonal validity: Allow optional seasonal scope on hazards while retaining string legacy entries
+   - Payoff: Lets readers identify temporary conditions without overwriting general cautions
+   - Check: Fixture seasonal hazard and legacy unspecific hazard..
+6. **states/alabama.json campfire_rules** — Agency contact review date: Record when management agency contact was checked separately from whole-entry date
+   - Payoff: Supports targeted confirmation of old contact information
+   - Check: Fixture recent site text but historical phone record..
+7. **states/alabama.json coordinates** — Coordinate precision metadata: Distinguish published precision from stated accuracy in optional metadata
+   - Payoff: Avoids consumers treating rounded coordinate as exact campsite boundary
+   - Check: Fixture approximate area coordinate and surveyed point..
+
+Coverage note: 7 qualifying public proposals; bounded sample, no code changes or tests executed.
